@@ -1,0 +1,1026 @@
+[
+  {
+    "id": "backpropagation",
+    "name": "Backpropagation",
+    "aliases": [
+      "backprop",
+      "gradient descent",
+      "error backpropagation"
+    ],
+    "summary": "Algorithm for computing network parameter gradients via the chain rule, enabling efficient training of multilayer models.",
+    "description": "On the forward pass the network computes a prediction; on the backward pass error propagates from output to inputs, yielding partial derivatives of the loss for each weight. Together with stochastic gradient descent, backpropagation made practical training of MLP, CNN, RNN, and modern architectures. Formally it is reverse-mode AD on the computational graph of the network.",
+    "why_matters": "Without efficient gradient computation, deep trainable models are not feasible.",
+    "related_architectures": [
+      "mlp",
+      "lenet",
+      "alexnet",
+      "transformer"
+    ],
+    "math": {
+      "overview": "Gradients of a scalar loss with respect to all parameters are computed by reverse-mode automatic differentiation (the chain rule applied layer by layer).",
+      "formulas": [
+        {
+          "label": "Forward map",
+          "latex": "z^{(l)}=W^{(l)}a^{(l-1)}+b^{(l)},\\quad a^{(l)}=\\sigma(z^{(l)})",
+          "explanation": "Layer l applies an affine transform then a nonlinearity."
+        },
+        {
+          "label": "Local gradient",
+          "latex": "\\delta^{(l)}=\\frac{\\partial\\mathcal{L}}{\\partial z^{(l)}}=\\bigl((W^{(l+1)})^{\\mathsf T}\\delta^{(l+1)}\\bigr)\\odot\\sigma'(z^{(l)})",
+          "explanation": "Error signal δ is pushed backward and gated by the activation derivative."
+        },
+        {
+          "label": "Parameter update",
+          "latex": "\\frac{\\partial\\mathcal{L}}{\\partial W^{(l)}}=\\delta^{(l)}(a^{(l-1)})^{\\mathsf T},\\quad W\\leftarrow W-\\eta\\,\\partial\\mathcal{L}/\\partial W",
+          "explanation": "SGD (or Adam, etc.) steps in the negative gradient direction."
+        }
+      ]
+    }
+  },
+  {
+    "id": "backpropagation-through-time",
+    "name": "Backpropagation Through Time",
+    "aliases": [
+      "BPTT",
+      "unrolling through time"
+    ],
+    "summary": "Applying backpropagation to a recurrent network unrolled over time.",
+    "description": "The RNN is unrolled into a long chain of steps; gradients flow through hidden states from past timesteps. On long sequences this causes vanishing/exploding gradients — one reason LSTM/GRU were developed.",
+    "why_matters": "This is the main way classical sequential models are trained.",
+    "related_architectures": [
+      "rnn-vanilla",
+      "lstm",
+      "gru",
+      "seq2seq"
+    ],
+    "math": {
+      "overview": "BPTT treats an RNN as a deep feedforward net unrolled over T timesteps and applies backpropagation along that chain.",
+      "formulas": [
+        {
+          "label": "Recurrent state",
+          "latex": "h_t=f(h_{t-1},x_t;\\theta)",
+          "explanation": "Hidden state carries memory across time."
+        },
+        {
+          "label": "Total gradient",
+          "latex": "\\frac{\\partial\\mathcal{L}}{\\partial\\theta}=\\sum_{t=1}^{T}\\frac{\\partial\\mathcal{L}_t}{\\partial\\theta}",
+          "explanation": "Loss terms at each step contribute; gradients share parameters θ."
+        },
+        {
+          "label": "Vanishing product",
+          "latex": "\\frac{\\partial h_T}{\\partial h_t}=\\prod_{k=t+1}^{T}\\frac{\\partial h_k}{\\partial h_{k-1}}",
+          "explanation": "Products of Jacobians shrink or explode — the classic RNN pathology."
+        }
+      ]
+    }
+  },
+  {
+    "id": "activation-functions",
+    "name": "Activation Functions",
+    "aliases": [
+      "sigmoid",
+      "tanh",
+      "nonlinearity"
+    ],
+    "summary": "Element-wise nonlinearities that let the network express complex functions, not just linear transforms.",
+    "description": "Without nonlinearities, stacking layers remains linear. Historically sigmoid/tanh were used; later ReLU and its variants spread widely, speeding and stabilizing training of deep networks.",
+    "why_matters": "Nonlinearity is a necessary condition for neural network expressiveness.",
+    "related_architectures": [
+      "perceptron",
+      "mlp",
+      "alexnet"
+    ],
+    "math": {
+      "overview": "Pointwise nonlinearities break linearity so stacked layers can approximate nonlinear maps.",
+      "formulas": [
+        {
+          "label": "Sigmoid / tanh",
+          "latex": "\\sigma(x)=\\frac{1}{1+e^{-x}},\\quad \\tanh(x)=\\frac{e^{x}-e^{-x}}{e^{x}+e^{-x}}",
+          "explanation": "Smooth, bounded; derivatives vanish in the tails (saturation)."
+        },
+        {
+          "label": "Composition without nonlinearity",
+          "latex": "W_2(W_1x)= (W_2W_1)x",
+          "explanation": "Affine∘affine is affine — depth alone does not add expressivity."
+        }
+      ]
+    }
+  },
+  {
+    "id": "relu",
+    "name": "ReLU",
+    "aliases": [
+      "rectifier",
+      "ReLU activation"
+    ],
+    "summary": "Activation f(x)=max(0,x), which became the standard for deep CNNs after AlexNet.",
+    "description": "ReLU reduces sigmoid saturation, speeds convergence, and works well in very deep networks. It spawned variants: Leaky ReLU, GELU, Swish, and others.",
+    "why_matters": "A practical breakthrough in trainability of deep vision models.",
+    "related_architectures": [
+      "alexnet",
+      "vgg",
+      "resnet"
+    ],
+    "math": {
+      "overview": "A piecewise-linear activation that is cheap, sparse, and less saturating than sigmoid for positive inputs.",
+      "formulas": [
+        {
+          "label": "Definition",
+          "latex": "\\mathrm{ReLU}(x)=\\max(0,x)",
+          "explanation": "Zero for negative pre-activations; identity otherwise."
+        },
+        {
+          "label": "Subgradient",
+          "latex": "\\mathrm{ReLU}'(x)=\\mathbf{1}[x>0]\\quad(0\\text{ at }x=0\\text{ by convention})",
+          "explanation": "Gradient is 0 or 1, avoiding sigmoid-style saturation for x>0."
+        }
+      ]
+    }
+  },
+  {
+    "id": "supervised-learning",
+    "name": "Supervised Learning",
+    "aliases": [
+      "labeled data",
+      "labels"
+    ],
+    "summary": "Training paradigm on input–target label pairs with loss minimization.",
+    "description": "Most classic architectures on the map (Perceptron, CNN classifiers, detectors, many GNNs) are trained this way. Quality strongly depends on label volume and quality.",
+    "why_matters": "The basic formulation for classification, detection, and segmentation.",
+    "related_architectures": [
+      "perceptron",
+      "mlp",
+      "alexnet",
+      "yolo",
+      "gcn"
+    ],
+    "math": {
+      "overview": "Learn a predictor f_θ from labeled pairs by minimizing expected risk under a loss ℓ.",
+      "formulas": [
+        {
+          "label": "Empirical risk",
+          "latex": "\\hat{\\mathcal{R}}(\\theta)=\\frac{1}{N}\\sum_{i=1}^{N}\\ell\\bigl(f_\\theta(x_i),y_i\\bigr)",
+          "explanation": "Cross-entropy for classification, MSE for regression are common choices of ℓ."
+        },
+        {
+          "label": "Optimization",
+          "latex": "\\theta^{\\star}\\approx\\arg\\min_\\theta\\hat{\\mathcal{R}}(\\theta)",
+          "explanation": "Solved approximately by (stochastic) gradient methods."
+        }
+      ]
+    }
+  },
+  {
+    "id": "unsupervised-learning",
+    "name": "Unsupervised Learning",
+    "aliases": [
+      "self-supervised",
+      "unlabeled data"
+    ],
+    "summary": "Training on data without target labels — via reconstruction, generation, or auxiliary tasks.",
+    "description": "Autoencoder, VAE, GAN, diffusion, and many pretraining schemes rely on signals extracted from the data itself. Today boundaries with self-supervised learning are often blurred.",
+    "why_matters": "Enables use of huge unlabeled corpora.",
+    "related_architectures": [
+      "autoencoder",
+      "vae",
+      "gan",
+      "ddpm"
+    ],
+    "math": {
+      "overview": "Learn structure from x alone — reconstruction, density estimation, or pretext tasks — without external labels y.",
+      "formulas": [
+        {
+          "label": "Reconstruction objective",
+          "latex": "\\min_\\theta\\;\\mathbb{E}_x\\bigl[\\|x-g_\\theta(x)\\|^2\\bigr]",
+          "explanation": "Autoencoder-style: encoder–decoder g recovers the input."
+        },
+        {
+          "label": "Generative density",
+          "latex": "\\max_\\theta\\;\\mathbb{E}_x[\\log p_\\theta(x)]",
+          "explanation": "VAE/diffusion/GAN families approximate or sample from p(x)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "convolution",
+    "name": "Convolution",
+    "aliases": [
+      "conv",
+      "convolutional layer",
+      "filter"
+    ],
+    "summary": "Local operation with shared weights that efficiently extracts spatial features.",
+    "description": "A filter slides over the input and computes dot products in local windows. This gives translation equivariance, parameter efficiency, and a feature hierarchy in CNNs.",
+    "why_matters": "The key inductive bias of computer vision for decades.",
+    "related_architectures": [
+      "lenet",
+      "alexnet",
+      "resnet",
+      "unet",
+      "yolo"
+    ],
+    "math": {
+      "overview": "A linear filter with weight sharing and local receptive fields; discrete convolution / cross-correlation on grids.",
+      "formulas": [
+        {
+          "label": "2D convolution (single channel)",
+          "latex": "(K*X)_{i,j}=\\sum_{u,v}K_{u,v}\\,X_{i+u,j+v}",
+          "explanation": "Same kernel K is reused at every spatial location."
+        },
+        {
+          "label": "Multi-channel",
+          "latex": "Y_{i,j,c'}=\\sum_{c}\\sum_{u,v}K_{u,v,c,c'}\\,X_{i+u,j+v,c}",
+          "explanation": "Each output channel mixes all input channels in a local window."
+        }
+      ]
+    }
+  },
+  {
+    "id": "pooling",
+    "name": "Pooling",
+    "aliases": [
+      "max pooling",
+      "average pooling"
+    ],
+    "summary": "Operation that downsamples feature maps while preserving the most salient information.",
+    "description": "Max/average pooling reduces spatial size, expands receptive field, and improves robustness to small shifts. In modern architectures it is sometimes replaced by strided convolution.",
+    "why_matters": "A classic CNN component from LeNet through VGG and beyond.",
+    "related_architectures": [
+      "lenet",
+      "alexnet",
+      "vgg"
+    ],
+    "math": {
+      "overview": "Local downsampling that reduces spatial resolution and aggregates neighborhood statistics.",
+      "formulas": [
+        {
+          "label": "Max / average pooling",
+          "latex": "Y_{i,j}=\\max_{(u,v)\\in\\mathcal{N}_{i,j}}X_{u,v}\\quad\\text{or}\\quad \\mathrm{avg}(\\mathcal{N}_{i,j})",
+          "explanation": "𝒩 is typically a 2×2 or 3×3 window with stride ≥ 2."
+        }
+      ]
+    }
+  },
+  {
+    "id": "dropout",
+    "name": "Dropout",
+    "aliases": [
+      "regularization",
+      "random drop"
+    ],
+    "summary": "Regularization that randomly zeroes activations during training.",
+    "description": "Forces the network not to rely on individual co-adapted neurons and improves generalization. Widely used in AlexNet and later models; Transformers often use other regularization schemes, but stochastic regularization remains relevant.",
+    "why_matters": "A simple and effective way to fight overfitting.",
+    "related_architectures": [
+      "alexnet",
+      "vgg"
+    ],
+    "math": {
+      "overview": "Stochastic regularization: randomly mask units at train time; rescale at test time (or use inverted dropout).",
+      "formulas": [
+        {
+          "label": "Train-time mask",
+          "latex": "\\tilde{a}= \\frac{m\\odot a}{1-p},\\quad m_i\\sim\\mathrm{Bernoulli}(1-p)",
+          "explanation": "Inverted dropout keeps expectation of a unchanged."
+        }
+      ]
+    }
+  },
+  {
+    "id": "batch-normalization",
+    "name": "Batch Normalization",
+    "aliases": [
+      "BatchNorm",
+      "BN"
+    ],
+    "summary": "Batch-wise activation normalization that stabilizes and speeds training of deep networks.",
+    "description": "Statistics are computed per feature over a mini-batch; values are standardized and rescaled with learnable parameters. Especially important for ResNet and many CNNs.",
+    "why_matters": "Substantially simplifies training of very deep models.",
+    "related_architectures": [
+      "resnet",
+      "efficientnet"
+    ],
+    "math": {
+      "overview": "Normalize each channel using mini-batch mean/variance, then apply learnable scale and shift.",
+      "formulas": [
+        {
+          "label": "Batch statistics",
+          "latex": "\\hat{x}_i=\\frac{x_i-\\mu_\\mathcal{B}}{\\sqrt{\\sigma_\\mathcal{B}^2+\\varepsilon}},\\quad y_i=\\gamma\\hat{x}_i+\\beta",
+          "explanation": "μ_ℬ, σ²_ℬ over the current mini-batch; γ, β are trained."
+        }
+      ]
+    }
+  },
+  {
+    "id": "layer-normalization",
+    "name": "Layer Normalization",
+    "aliases": [
+      "LayerNorm",
+      "LN"
+    ],
+    "summary": "Normalization of features within a single example/token; standard for Transformer.",
+    "description": "Unlike BatchNorm, statistics are computed over features of one object. This suits variable sequence lengths and small batches, so LN became the norm in Transformer stacks.",
+    "why_matters": "Training stability for attention-based models.",
+    "related_architectures": [
+      "transformer",
+      "bert",
+      "gpt",
+      "vit"
+    ],
+    "math": {
+      "overview": "Normalize over the feature axis of a single token/example — independent of batch size.",
+      "formulas": [
+        {
+          "label": "LayerNorm",
+          "latex": "\\hat{x}=\\frac{x-\\mu}{\\sqrt{\\sigma^2+\\varepsilon}},\\quad y=\\gamma\\odot\\hat{x}+\\beta",
+          "explanation": "μ, σ² computed across hidden dimensions for that token."
+        }
+      ]
+    }
+  },
+  {
+    "id": "residual-connections",
+    "name": "Residual Connections",
+    "aliases": [
+      "skip connection",
+      "shortcut",
+      "residual"
+    ],
+    "summary": "Short path x + F(x) that eases training of deep networks.",
+    "description": "Instead of directly approximating the target mapping, the block learns a residual. This softens depth degradation and improves gradient flow — the central idea of ResNet, adopted by many architectures.",
+    "why_matters": "Made networks 100+ layers deep practical.",
+    "related_architectures": [
+      "resnet",
+      "efficientnet",
+      "transformer"
+    ],
+    "math": {
+      "overview": "A block learns a residual F so the output is an identity path plus a correction — easing optimization of deep stacks.",
+      "formulas": [
+        {
+          "label": "Residual block",
+          "latex": "y=x+F(x;\\theta)",
+          "explanation": "Gradient ∂ℒ/∂x includes a direct +1 path through the skip."
+        }
+      ]
+    }
+  },
+  {
+    "id": "skip-connections",
+    "name": "Skip Connections",
+    "aliases": [
+      "long-range connections",
+      "feature concatenation"
+    ],
+    "summary": "Passing features from early to late levels (often via concatenation), especially in segmentation.",
+    "description": "In FCN/U-Net, skip connections return high-detail feature maps to the decoder, improving boundary localization. Related to residual shortcuts but often merge features differently.",
+    "why_matters": "Critical for accurate dense prediction.",
+    "related_architectures": [
+      "fcn",
+      "unet"
+    ],
+    "math": {
+      "overview": "Long-range feature fusion (often concatenation) between encoder and decoder levels.",
+      "formulas": [
+        {
+          "label": "U-Net style merge",
+          "latex": "d^{(l)}=\\mathrm{Dec}\\bigl([e^{(l)};\\,u^{(l+1)}]\\bigr)",
+          "explanation": "High-resolution encoder map e is concatenated with upsampled decoder features u."
+        }
+      ]
+    }
+  },
+  {
+    "id": "encoder-decoder",
+    "name": "Encoder–Decoder",
+    "aliases": [
+      "seq2seq framework",
+      "autoencoder schema"
+    ],
+    "summary": "Scheme where the encoder compresses input into a representation and the decoder reconstructs or generates output.",
+    "description": "Found in Seq2Seq, Transformer, U-Net, Autoencoder/VAE. The concrete representation and attention mechanism change, but this decomposition remains one of the most durable patterns in deep learning.",
+    "why_matters": "A universal template for transformation and reconstruction.",
+    "related_architectures": [
+      "seq2seq",
+      "transformer",
+      "unet",
+      "autoencoder",
+      "vae"
+    ],
+    "math": {
+      "overview": "Factor a map x↦y into encode → latent/context → decode.",
+      "formulas": [
+        {
+          "label": "Generic form",
+          "latex": "z=\\mathrm{Enc}(x),\\quad \\hat{y}=\\mathrm{Dec}(z)\\quad(\\text{or }\\mathrm{Dec}(z,x)\\text{ with attention})",
+          "explanation": "z may be a vector, a sequence of states, or a spatial feature volume."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bottleneck",
+    "name": "Bottleneck",
+    "aliases": [
+      "1x1 convolution",
+      "latent bottleneck"
+    ],
+    "summary": "Forced compression of representation for efficiency or regularization.",
+    "description": "In CNNs bottlenecks are often implemented with 1×1 convolutions (Inception, ResNet blocks, MobileNet). In autoencoders — a narrow latent layer. Compression reduces compute and can improve generalization.",
+    "why_matters": "Key to parameter efficiency in many architectures.",
+    "related_architectures": [
+      "inception",
+      "mobilenet",
+      "autoencoder"
+    ],
+    "math": {
+      "overview": "Force intermediate dimensionality d_mid ≪ d_in to cut compute or form a compressed code.",
+      "formulas": [
+        {
+          "label": "1×1 channel squeeze",
+          "latex": "\\mathbb{R}^{H\\times W\\times C}\\xrightarrow{1\\times1}\\mathbb{R}^{H\\times W\\times C'},\\quad C'\\ll C",
+          "explanation": "Common in Inception / ResNet bottleneck blocks."
+        },
+        {
+          "label": "Latent code",
+          "latex": "z\\in\\mathbb{R}^{k},\\quad k\\ll \\dim(x)",
+          "explanation": "Autoencoder latent width as an information bottleneck."
+        }
+      ]
+    }
+  },
+  {
+    "id": "multi-scale",
+    "name": "Multi-scale Processing",
+    "aliases": [
+      "different receptive fields",
+      "feature pyramid"
+    ],
+    "summary": "Simultaneous analysis of features at multiple scales.",
+    "description": "Inception parallel branches, FPN-like ideas, and multi-scale detection heads capture both small and large structures. Important for objects of varying size.",
+    "why_matters": "The real world is heterogeneous in object and structure scale.",
+    "related_architectures": [
+      "inception",
+      "yolo",
+      "efficientnet"
+    ],
+    "math": {
+      "overview": "Combine receptive fields of different sizes so small and large structures are seen jointly.",
+      "formulas": [
+        {
+          "label": "Inception-style branch sum",
+          "latex": "y=\\big[\\,f_{1\\times1}(x);\\,f_{3\\times3}(x);\\,f_{5\\times5}(x);\\,\\mathrm{pool}(x)\\,\\big]",
+          "explanation": "Parallel filters; outputs concatenated (or added) along channels."
+        }
+      ]
+    }
+  },
+  {
+    "id": "efficiency-scaling",
+    "name": "Efficiency Scaling",
+    "aliases": [
+      "compound scaling",
+      "width multiplier",
+      "mobile efficiency"
+    ],
+    "summary": "Methods to balance model accuracy with FLOPs, latency, and size constraints.",
+    "description": "MobileNet introduces width/resolution multipliers; EfficientNet uses compound scaling of depth, width, and resolution. This is a separate engineering axis of CNN development beyond simply going deeper.",
+    "why_matters": "Makes models suitable for production and edge devices.",
+    "related_architectures": [
+      "mobilenet",
+      "efficientnet"
+    ],
+    "math": {
+      "overview": "Scale network depth d, width w, and input resolution r under a FLOPs/latency budget.",
+      "formulas": [
+        {
+          "label": "Compound scaling (EfficientNet)",
+          "latex": "d=\\alpha^\\phi,\\; w=\\beta^\\phi,\\; r=\\gamma^\\phi\\quad\\text{s.t. }\\alpha\\beta^2\\gamma^2\\approx 2",
+          "explanation": "φ is a compound coefficient; α,β,γ fixed by grid search."
+        }
+      ]
+    }
+  },
+  {
+    "id": "region-proposal",
+    "name": "Region Proposals",
+    "aliases": [
+      "RPN",
+      "bounding box proposals"
+    ],
+    "summary": "Stage that proposes candidate object regions in two-stage detection.",
+    "description": "Faster R-CNN embeds a Region Proposal Network directly in the CNN, removing external Selective Search. Proposals are then classified and refined.",
+    "why_matters": "A key mechanism of classic high-accuracy detection.",
+    "related_architectures": [
+      "faster-rcnn"
+    ],
+    "math": {
+      "overview": "Predict candidate boxes (objectness + box regression) before classifying them.",
+      "formulas": [
+        {
+          "label": "Anchor regression",
+          "latex": "t_x=(x-x_a)/w_a,\\; t_y=(y-y_a)/h_a,\\; t_w=\\log(w/w_a),\\; t_h=\\log(h/h_a)",
+          "explanation": "RPN predicts offsets relative to anchors (x_a,y_a,w_a,h_a)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "sequential-modeling",
+    "name": "Sequential Modeling",
+    "aliases": [
+      "time series",
+      "token sequences"
+    ],
+    "summary": "Working with data where element order carries meaning.",
+    "description": "Text, speech, and time series require modeling dependence on prior context. Historically RNN/LSTM did this; later Transformer via attention and positional encodings.",
+    "why_matters": "Central formulation for NLP and many time-series tasks.",
+    "related_architectures": [
+      "rnn-vanilla",
+      "lstm",
+      "gru",
+      "seq2seq",
+      "transformer"
+    ],
+    "math": {
+      "overview": "Model distributions or maps over ordered tokens x_1…x_T where position matters.",
+      "formulas": [
+        {
+          "label": "Autoregressive factorization",
+          "latex": "p(x_{1:T})=\\prod_{t=1}^{T}p(x_t\\mid x_{<t})",
+          "explanation": "Used by language models; RNNs/Transformers parameterize each factor."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gating",
+    "name": "Gating Mechanisms",
+    "aliases": [
+      "forget gate",
+      "update gate",
+      "LSTM gates"
+    ],
+    "summary": "Controlled valves that decide what to write, forget, or read from memory.",
+    "description": "In LSTM/GRU, sigmoid gates regulate information flow. This greatly improves learning on long dependencies compared to vanilla RNN.",
+    "why_matters": "Made RNNs practically applicable to complex language and speech.",
+    "related_architectures": [
+      "lstm",
+      "gru"
+    ],
+    "math": {
+      "overview": "Sigmoid (or similar) gates multiplicatively control what is written, forgotten, or read.",
+      "formulas": [
+        {
+          "label": "LSTM forget / input / output",
+          "latex": "f_t=\\sigma(W_f[h_{t-1},x_t]),\\; i_t=\\sigma(W_i[\\cdot]),\\; o_t=\\sigma(W_o[\\cdot])",
+          "explanation": "Gates ∈ (0,1) scale candidate cell updates and outputs."
+        },
+        {
+          "label": "Cell update",
+          "latex": "c_t=f_t\\odot c_{t-1}+i_t\\odot\\tilde{c}_t,\\quad h_t=o_t\\odot\\tanh(c_t)",
+          "explanation": "Additive memory path helps gradients traverse many steps."
+        }
+      ]
+    }
+  },
+  {
+    "id": "attention",
+    "name": "Attention",
+    "aliases": [
+      "soft attention",
+      "alignment"
+    ],
+    "summary": "Dynamic weighting of input parts depending on the current query.",
+    "description": "In Bahdanau Attention the decoder attends to relevant encoder states. Later the idea generalizes to self-attention and graph attention. Attention is one of the main conceptual shifts of the 2010s.",
+    "why_matters": "Lets models focus on the relevant context.",
+    "related_architectures": [
+      "bahdanau",
+      "transformer",
+      "gat"
+    ],
+    "math": {
+      "overview": "A query retrieves a soft weighted combination of values, with weights from compatibility with keys.",
+      "formulas": [
+        {
+          "label": "Soft attention",
+          "latex": "\\alpha_i=\\frac{\\exp(\\mathrm{score}(q,k_i))}{\\sum_j\\exp(\\mathrm{score}(q,k_j))},\\quad c=\\sum_i\\alpha_i v_i",
+          "explanation": "Bahdanau score is often a small MLP; Luong uses dot products."
+        }
+      ]
+    }
+  },
+  {
+    "id": "self-attention",
+    "name": "Self-Attention",
+    "aliases": [
+      "scaled dot-product attention",
+      "QKV"
+    ],
+    "summary": "Attention within one sequence: each element attends to others via Query/Key/Value.",
+    "description": "The foundation of Transformer. Provides direct links between any positions and good parallelization on GPU/TPU. Scales as O(n²) with sequence length — an important practical trade-off. Multi-head attention runs several QKV projections in parallel and concatenates their outputs.",
+    "why_matters": "The main computational primitive of the modern model era.",
+    "related_architectures": [
+      "transformer",
+      "bert",
+      "gpt",
+      "vit"
+    ],
+    "math": {
+      "overview": "Every position in a sequence attends to every other via learned projections Q, K, V.",
+      "formulas": [
+        {
+          "label": "Scaled dot-product",
+          "latex": "\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}\\!\\left(\\frac{QK^{\\mathsf T}}{\\sqrt{d_k}}\\right)V",
+          "explanation": "Scaling by √d_k keeps dot products from growing with key dimension."
+        },
+        {
+          "label": "Complexity",
+          "latex": "\\mathcal{O}(n^2 d)\\text{ time/memory for length }n",
+          "explanation": "Quadratic cost is the central practical trade-off."
+        }
+      ]
+    }
+  },
+  {
+    "id": "positional-encoding",
+    "name": "Positional Encoding",
+    "aliases": [
+      "positional embeddings",
+      "token order"
+    ],
+    "summary": "Way to tell the model element order when the operation (self-attention) is permutation-invariant.",
+    "description": "Sinusoidal encodings, learned position embeddings, relative positions — different implementations of one idea. Without them Transformer cannot distinguish token/patch order.",
+    "why_matters": "A necessary ingredient of Transformer architectures.",
+    "related_architectures": [
+      "transformer",
+      "vit",
+      "bert",
+      "gpt"
+    ],
+    "math": {
+      "overview": "Inject order into a set model (self-attention) that would otherwise be permutation-equivariant.",
+      "formulas": [
+        {
+          "label": "Sinusoidal PE (original Transformer)",
+          "latex": "PE_{(pos,2i)}=\\sin\\!\\frac{pos}{10000^{2i/d}},\\; PE_{(pos,2i+1)}=\\cos\\!\\frac{pos}{10000^{2i/d}}",
+          "explanation": "Added to token embeddings; alternatives include learned or relative positions."
+        }
+      ]
+    }
+  },
+  {
+    "id": "autoregressive-generation",
+    "name": "Autoregressive Generation",
+    "aliases": [
+      "next-token prediction",
+      "left-to-right"
+    ],
+    "summary": "Generating output one element at a time, each step conditioning on the already generated prefix.",
+    "description": "Used in Seq2Seq decoder, GPT, and many language models. Simple and powerful, but sequential at inference.",
+    "why_matters": "The basic mode of generative language models.",
+    "related_architectures": [
+      "seq2seq",
+      "gpt",
+      "transformer"
+    ],
+    "math": {
+      "overview": "Decode one symbol at a time, conditioning on the prefix already produced.",
+      "formulas": [
+        {
+          "label": "Next-token prediction",
+          "latex": "x_t\\sim p_\\theta(\\cdot\\mid x_{<t}),\\quad \\mathcal{L}=-\\sum_t\\log p_\\theta(x_t\\mid x_{<t})",
+          "explanation": "Teacher forcing uses gold prefixes at train time."
+        }
+      ]
+    }
+  },
+  {
+    "id": "pretraining",
+    "name": "Pretraining",
+    "aliases": [
+      "self-supervised pretraining",
+      "foundation pretraining"
+    ],
+    "summary": "Large-scale preliminary training on broad data before adapting to a specific task.",
+    "description": "BERT, GPT, ViT, and CLIP show that universal representations learned upfront transfer to many downstream tasks via fine-tuning or prompting.",
+    "why_matters": "Core of the foundation model paradigm.",
+    "related_architectures": [
+      "bert",
+      "gpt",
+      "vit",
+      "clip"
+    ],
+    "math": {
+      "overview": "Optimize a scalable objective on broad data to obtain transferable parameters θ₀.",
+      "formulas": [
+        {
+          "label": "Two-stage learning",
+          "latex": "\\theta_0=\\arg\\min_\\theta\\mathcal{L}_{\\mathrm{pre}}(\\theta;\\mathcal{D}_{\\mathrm{wide}}),\\;\\theta^{\\star}=\\arg\\min_\\theta\\mathcal{L}_{\\mathrm{down}}(\\theta;\\mathcal{D}_{\\mathrm{task}})",
+          "explanation": "Downstream step may be fine-tuning or frozen probing / prompting."
+        }
+      ]
+    }
+  },
+  {
+    "id": "transfer-learning",
+    "name": "Transfer Learning",
+    "aliases": [
+      "fine-tuning",
+      "pretrained backbone"
+    ],
+    "summary": "Using knowledge from one task/dataset for another.",
+    "description": "In practice: ImageNet backbone for detection, BERT for text classification, CLIP for zero-shot. Reduces need for target labels.",
+    "why_matters": "The main practical way to apply large models.",
+    "related_architectures": [
+      "vgg",
+      "resnet",
+      "bert",
+      "clip",
+      "faster-rcnn"
+    ],
+    "math": {
+      "overview": "Reuse features or weights from a source task to improve a target task with less labeled data.",
+      "formulas": [
+        {
+          "label": "Fine-tuning",
+          "latex": "\\theta\\leftarrow\\theta_0-\\eta\\nabla_\\theta\\mathcal{L}_{\\mathrm{target}}(\\theta)",
+          "explanation": "Start from pretrained θ₀; sometimes freeze early layers."
+        }
+      ]
+    }
+  },
+  {
+    "id": "tokenization",
+    "name": "Tokenization",
+    "aliases": [
+      "BPE",
+      "WordPiece",
+      "image patches"
+    ],
+    "summary": "Transforming raw input into a sequence of discrete or vector tokens.",
+    "description": "For text — subword tokens; for ViT — image patches; for CLIP — text tokenization aligned with the visual encoder. Tokenization defines the alphabet the model operates on.",
+    "why_matters": "The interface between raw data and the Transformer stack.",
+    "related_architectures": [
+      "bert",
+      "gpt",
+      "vit",
+      "clip"
+    ],
+    "math": {
+      "overview": "Map raw input to a sequence of tokens in a finite vocabulary (or fixed patch grid).",
+      "formulas": [
+        {
+          "label": "Text embedding lookup",
+          "latex": "x_{1:n}\\mapsto (e_{t_1},\\ldots,e_{t_n}),\\quad e_t\\in\\mathbb{R}^d",
+          "explanation": "Subword IDs t_i from BPE/WordPiece; e_t are learned vectors."
+        },
+        {
+          "label": "ViT patches",
+          "latex": "X\\in\\mathbb{R}^{H\\times W\\times C}\\mapsto \\bigl(x_p W_E\\bigr)_{p=1}^{N},\\; N=HW/P^2",
+          "explanation": "Flatten P×P patches and project linearly to token dimension."
+        }
+      ]
+    }
+  },
+  {
+    "id": "message-passing",
+    "name": "Message Passing",
+    "aliases": [
+      "neighborhood aggregation",
+      "graph convolution"
+    ],
+    "summary": "Graph nodes update representations by aggregating information from neighbors.",
+    "description": "General GNN framework: message → aggregate → update. GCN, GraphSAGE, and GAT are different instantiations of this step.",
+    "why_matters": "Universal principle for learning on graph data.",
+    "related_architectures": [
+      "gcn",
+      "graphsage",
+      "gat"
+    ],
+    "math": {
+      "overview": "Iteratively update node states by aggregating transformed neighborhood messages.",
+      "formulas": [
+        {
+          "label": "MPNN step",
+          "latex": "m_v^{(t)}=\\!\\bigoplus_{u\\in\\mathcal{N}(v)}\\!M_t(h_v^{(t-1)},h_u^{(t-1)},e_{uv}),\\; h_v^{(t)}=U_t(h_v^{(t-1)},m_v^{(t)})",
+          "explanation": "⊕ is sum/mean/max; M and U are neural maps (GCN/GAT/SAGE specialize this)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "graph-representation",
+    "name": "Graph Representations",
+    "aliases": [
+      "node embeddings",
+      "adjacency"
+    ],
+    "summary": "Ways to encode nodes, edges, and graph structure for model training.",
+    "description": "Adjacency matrix, node features, embeddings, and multi-hop neighborhoods let neural network ideas transfer to non-Euclidean data.",
+    "why_matters": "Without structural graph representation, GNNs are not possible.",
+    "related_architectures": [
+      "gcn",
+      "graphsage",
+      "gat"
+    ],
+    "math": {
+      "overview": "Encode a graph G=(V,E) via adjacency/features so neural nets can consume it.",
+      "formulas": [
+        {
+          "label": "Attributed graph",
+          "latex": "A\\in\\{0,1\\}^{n\\times n},\\quad X\\in\\mathbb{R}^{n\\times d}",
+          "explanation": "A is adjacency (or weighted); X holds node features."
+        },
+        {
+          "label": "Normalized Laplacian idea (GCN)",
+          "latex": "\\tilde{A}=\\hat{D}^{-1/2}\\hat{A}\\hat{D}^{-1/2},\\;\\hat{A}=A+I",
+          "explanation": "Symmetric normalization with self-loops — used in Kipf–Welling GCN."
+        }
+      ]
+    }
+  },
+  {
+    "id": "sampling",
+    "name": "Neighbor Sampling",
+    "aliases": [
+      "mini-batch graphs",
+      "subgraph sampling"
+    ],
+    "summary": "Limiting a node's neighborhood during training on large graphs.",
+    "description": "GraphSAGE and related methods sample a fixed number of neighbors to make training scalable and inductive.",
+    "why_matters": "Practically necessary for industrial-scale graphs.",
+    "related_architectures": [
+      "graphsage"
+    ],
+    "math": {
+      "overview": "Replace full neighborhoods with random subsets so mini-batch GNN training scales.",
+      "formulas": [
+        {
+          "label": "Fixed-size neighbor sample",
+          "latex": "\\mathcal{N}_S(v)\\subset\\mathcal{N}(v),\\quad |\\mathcal{N}_S(v)|=k",
+          "explanation": "GraphSAGE aggregates only the sampled neighbors each layer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "variational-inference",
+    "name": "Variational Inference",
+    "aliases": [
+      "ELBO",
+      "reparameterization trick"
+    ],
+    "summary": "Approximate probabilistic inference by optimizing a variational lower bound.",
+    "description": "In VAE the encoder parameterizes an approximate posterior; training maximizes ELBO. The reparameterization trick enables gradients through stochastic nodes. The gap between ELBO and true log-likelihood is the KL between q_φ and the true posterior.",
+    "why_matters": "Connects deep networks with probabilistic modeling.",
+    "related_architectures": [
+      "vae"
+    ],
+    "math": {
+      "overview": "Approximate an intractable posterior p(z|x) by a parametric q_φ(z|x) and maximize a lower bound on log p(x).",
+      "formulas": [
+        {
+          "label": "ELBO",
+          "latex": "\\log p_\\theta(x)\\ge \\mathbb{E}_{q_\\phi(z|x)}[\\log p_\\theta(x|z)]-\\mathrm{KL}\\bigl(q_\\phi(z|x)\\|p(z)\\bigr)",
+          "explanation": "Reconstruction term minus KL regularizer toward the prior."
+        },
+        {
+          "label": "Reparameterization",
+          "latex": "z=\\mu_\\phi(x)+\\sigma_\\phi(x)\\odot\\varepsilon,\\quad\\varepsilon\\sim\\mathcal{N}(0,I)",
+          "explanation": "Makes the sampling path differentiable w.r.t. φ."
+        }
+      ]
+    }
+  },
+  {
+    "id": "adversarial-training",
+    "name": "Adversarial Training",
+    "aliases": [
+      "minimax game",
+      "generator vs discriminator"
+    ],
+    "summary": "Training via competition between two models with opposing goals.",
+    "description": "In GAN the generator improves sample realism while the discriminator learns to distinguish them. The idea spawned a powerful branch of generative models, though training can be unstable.",
+    "why_matters": "A new formulation of generative learning in the 2010s.",
+    "related_architectures": [
+      "gan"
+    ],
+    "math": {
+      "overview": "A two-player game: generator distribution p_g is pushed toward data p_data via a discriminator.",
+      "formulas": [
+        {
+          "label": "Value function (Goodfellow GAN)",
+          "latex": "\\min_G\\max_D\\;\\mathbb{E}_{x\\sim p_{\\mathrm{data}}}[\\log D(x)]+\\mathbb{E}_{z\\sim p_z}[\\log(1-D(G(z)))]",
+          "explanation": "D is a binary classifier; G maps noise z to samples."
+        }
+      ]
+    }
+  },
+  {
+    "id": "generator-discriminator",
+    "name": "Generator–Discriminator",
+    "aliases": [
+      "GAN pair"
+    ],
+    "summary": "Pair of networks: one creates samples, the other judges authenticity.",
+    "description": "Architecturally the generator maps noise to data space; the discriminator is a binary/critic classifier. Balance between their strengths is critical for convergence.",
+    "why_matters": "The basic construction of GAN and its variants.",
+    "related_architectures": [
+      "gan"
+    ],
+    "math": {
+      "overview": "Architectural split realizing the adversarial game: G: 𝒵→𝒳 and D: 𝒳→(0,1) (or a critic).",
+      "formulas": [
+        {
+          "label": "Roles",
+          "latex": "G_\\theta:\\mathcal{Z}\\to\\mathcal{X},\\quad D_\\psi:\\mathcal{X}\\to(0,1)",
+          "explanation": "Training alternates (or simultaneous) updates of θ and ψ."
+        }
+      ]
+    }
+  },
+  {
+    "id": "diffusion-process",
+    "name": "Diffusion Process",
+    "aliases": [
+      "forward/reverse diffusion",
+      "denoising"
+    ],
+    "summary": "Gradual noising of data and learning reverse denoising for generation.",
+    "description": "DDPM and relatives define a noising chain toward nearly Gaussian noise, then train a network for the reverse process. At inference, generation goes from noise to data over many steps. Sampling starts from x_T∼N(0,I) and iteratively applies the learned reverse transitions.",
+    "why_matters": "Basis of modern state-of-the-art image generators.",
+    "related_architectures": [
+      "ddpm"
+    ],
+    "math": {
+      "overview": "A fixed forward Markov chain adds Gaussian noise; a neural net learns the reverse denoising chain.",
+      "formulas": [
+        {
+          "label": "Forward noising",
+          "latex": "q(x_t|x_{t-1})=\\mathcal{N}\\!\\bigl(x_t;\\sqrt{1-\\beta_t}x_{t-1},\\beta_t I\\bigr)",
+          "explanation": "β_t is the noise schedule; x_T is nearly isotropic Gaussian."
+        },
+        {
+          "label": "Closed form at step t",
+          "latex": "x_t=\\sqrt{\\bar{\\alpha}_t}x_0+\\sqrt{1-\\bar{\\alpha}_t}\\,\\varepsilon,\\quad\\varepsilon\\sim\\mathcal{N}(0,I)",
+          "explanation": "ᾱ_t=∏(1−β_s) lets you sample any t in one shot."
+        }
+      ]
+    }
+  },
+  {
+    "id": "score-matching",
+    "name": "Score Matching / Noise Prediction",
+    "aliases": [
+      "score-based models",
+      "epsilon prediction"
+    ],
+    "summary": "Training a model to estimate the log-density gradient or equivalent noise on noised data.",
+    "description": "Practical diffusion models often predict the added noise. This is a stable training signal and links DDPM to score-based framing.",
+    "why_matters": "The practical objective used to train diffusion models.",
+    "related_architectures": [
+      "ddpm"
+    ],
+    "math": {
+      "overview": "Train a network to predict score ∇_x log p(x) or — equivalently in DDPM — the noise ε that was added.",
+      "formulas": [
+        {
+          "label": "Noise-prediction loss (DDPM)",
+          "latex": "\\mathcal{L}=\\mathbb{E}_{x_0,\\varepsilon,t}\\bigl[\\|\\varepsilon-\\varepsilon_\\theta(x_t,t)\\|^2\\bigr]",
+          "explanation": "ε_θ is typically a U-Net conditioned on timestep t."
+        },
+        {
+          "label": "Score link",
+          "latex": "\\nabla_{x_t}\\log q(x_t|x_0)\\propto -\\varepsilon/\\sqrt{1-\\bar{\\alpha}_t}",
+          "explanation": "Predicting ε is predicting (a scaled) score of the noisy marginal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "contrastive-learning",
+    "name": "Contrastive Learning",
+    "aliases": [
+      "InfoNCE",
+      "positive/negative pairs"
+    ],
+    "summary": "Learning representations by pulling similar pairs together and pushing dissimilar ones apart.",
+    "description": "CLIP applies a contrastive objective to batches of image–text pairs. The approach is widely used in self-supervised vision and NLP too.",
+    "why_matters": "An effective way to align modalities and learn embeddings.",
+    "related_architectures": [
+      "clip"
+    ],
+    "math": {
+      "overview": "Pull embeddings of positive pairs together and push negatives apart in a shared space.",
+      "formulas": [
+        {
+          "label": "InfoNCE (CLIP-style)",
+          "latex": "\\mathcal{L}=-\\log\\frac{\\exp(\\mathrm{sim}(u,v^+)/\\tau)}{\\sum_{v\\in\\mathcal{B}}\\exp(\\mathrm{sim}(u,v)/\\tau)}",
+          "explanation": "τ is temperature; ℬ is the batch of candidates; sim is cosine similarity."
+        }
+      ]
+    }
+  }
+]

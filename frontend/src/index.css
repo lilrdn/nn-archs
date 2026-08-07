@@ -1,0 +1,8 @@
+/* Consta Theme owns global visual tokens; keep base reset minimal. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ffnn",
+    "name": "Feedforward Neural Networks",
+    "abbreviation": "FFNN",
+    "color": "#1f6f5b",
+    "colorSoft": "#d8efe8",
+    "year_start": 1958,
+    "year_end": 1986,
+    "description": "Networks with a one-way signal flow from inputs through hidden layers to outputs, without cycles. They established the core ideas of layered computation, nonlinear activations, and supervised learning that later architectures build on.",
+    "applications": [
+      "Tabular data classification",
+      "Basic regression tasks",
+      "Teaching demos of supervised learning",
+      "Simple decision rules and XOR-like problems"
+    ]
+  },
+  {
+    "id": "cnn",
+    "name": "Convolutional Neural Networks",
+    "abbreviation": "CNN",
+    "color": "#b45309",
+    "colorSoft": "#fde8d2",
+    "year_start": 1989,
+    "year_end": 2019,
+    "description": "Architectures that use convolutions, local connectivity, and parameter sharing for images and other grid-structured data. The family evolved from classic classifiers to detection, segmentation, and efficient mobile models.",
+    "applications": [
+      "Image classification",
+      "Object detection",
+      "Semantic and instance segmentation",
+      "Medical imaging and mobile vision"
+    ]
+  },
+  {
+    "id": "rnn",
+    "name": "Recurrent Neural Networks",
+    "abbreviation": "RNN",
+    "color": "#1d4e89",
+    "colorSoft": "#d9e7f5",
+    "year_start": 1990,
+    "year_end": 2015,
+    "description": "Models with recurrent connections for sequential data. They dominated NLP and time-series modeling before Transformers, and attention inside encoder-decoder models became a bridge to modern sequence architectures.",
+    "applications": [
+      "Natural language processing",
+      "Machine translation",
+      "Speech recognition",
+      "Time series and sequences"
+    ]
+  },
+  {
+    "id": "transformer",
+    "name": "Transformer-based Networks",
+    "abbreviation": "TF",
+    "color": "#0c4a6e",
+    "colorSoft": "#d0eaf7",
+    "year_start": 2017,
+    "year_end": 2020,
+    "description": "Architectures based on self-attention without mandatory recurrence. They enable parallel training on long sequences and became the foundation of modern language, vision, and multimodal models.",
+    "applications": [
+      "Language modeling and NLP",
+      "Machine translation",
+      "Computer vision (ViT)",
+      "Foundation-model pretraining"
+    ]
+  },
+  {
+    "id": "gnn",
+    "name": "Graph Neural Networks",
+    "abbreviation": "GNN",
+    "color": "#0f766e",
+    "colorSoft": "#d2f0ec",
+    "year_start": 2017,
+    "year_end": 2018,
+    "description": "Models that operate on graph-structured data through message exchange between nodes. They capture relational structure in social networks, molecules, citations, and recommendations.",
+    "applications": [
+      "Node and graph classification",
+      "Molecular modeling",
+      "Recommender systems",
+      "Network and knowledge-graph analysis"
+    ]
+  },
+  {
+    "id": "generative",
+    "name": "Generative Neural Networks",
+    "abbreviation": "GEN",
+    "color": "#9f1239",
+    "colorSoft": "#fadce4",
+    "year_start": 1986,
+    "year_end": 2020,
+    "description": "Models trained to generate new samples close to the training distribution — from representation compression to adversarial and diffusion approaches.",
+    "applications": [
+      "Image and audio generation",
+      "Representation learning",
+      "Data augmentation",
+      "Probabilistic modeling"
+    ]
+  },
+  {
+    "id": "multimodal",
+    "name": "Multimodal and Foundation Models",
+    "abbreviation": "MM",
+    "color": "#334155",
+    "colorSoft": "#e2e8f0",
+    "year_start": 2021,
+    "year_end": 2021,
+    "description": "Large models that combine multiple modalities and/or serve as a universal foundation for many downstream tasks through large-scale pretraining.",
+    "applications": [
+      "Image-text retrieval",
+      "Zero-shot classification",
+      "Multimodal assistants",
+      "Cross-domain knowledge transfer"
+    ]
+  }
+]

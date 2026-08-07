@@ -1,0 +1,1117 @@
+[
+  {
+    "id": "perceptron",
+    "name": "Perceptron",
+    "abbreviation": "P",
+    "year": 1958,
+    "authors": "Frank Rosenblatt",
+    "family_id": "ffnn",
+    "task": "Binary linear classification",
+    "description": "One of the first trainable classifiers: a linear combination of inputs with threshold activation. It became a historical starting point for neural network models. Impact: Perceptron ideas were extended in multilayer networks (MLP), where nonlinearity and depth remove the linear separability limitation.",
+    "innovations": [
+      "Trainable weights for classification",
+      "Simple error-correction rule",
+      "Formalization of the neuron as a computational unit"
+    ],
+    "problem": "Cannot solve linearly non-separable tasks (e.g., XOR) without hidden layers.",
+    "principle": "Each input is multiplied by a weight; the sum is compared to a threshold. On error, weights are updated to reduce the mistake. Key mechanisms: activation-functions, supervised-learning.",
+    "mechanisms": [
+      "activation-functions",
+      "supervised-learning"
+    ],
+    "applications": [
+      "Historical demonstrations",
+      "Linearly separable tasks",
+      "Basic teaching example"
+    ],
+    "sources": [
+      {
+        "title": "Rosenblatt, F. The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain. Psychological Review, 1958.",
+        "url": "https://doi.org/10.1037/h0042519"
+      }
+    ],
+    "colab_url": "https://colab.research.google.com/drive/142PMamBioQdMBTc2r2J3WC_Qf-nde0Ft#scrollTo=20a5c011",
+    "order": 1,
+    "col": 0,
+    "row": 0
+  },
+  {
+    "id": "mlp",
+    "name": "Multilayer Perceptron",
+    "abbreviation": "MLP",
+    "year": 1986,
+    "authors": "Rumelhart, Hinton, Williams (backprop popularization)",
+    "family_id": "ffnn",
+    "task": "Nonlinear classification and regression",
+    "description": "A network of several fully connected layers with nonlinear activations. A universal approximator for tabular and vector features. Inherits the linear neuron from the Perceptron and adds hidden layers; MLP ideas carry over to convolutional and recurrent networks as a basic building block (fully connected head).",
+    "innovations": [
+      "Hidden layers for nonlinear decision boundaries",
+      "Practical use of backpropagation",
+      "Universal feedforward training scheme"
+    ],
+    "problem": "Solves the Perceptron's linear separability limitation but scales poorly to raw images without spatial structure.",
+    "principle": "The signal passes layer by layer; error propagates backward through gradients. Key mechanisms: backpropagation, activation-functions, supervised-learning.",
+    "mechanisms": [
+      "backpropagation",
+      "activation-functions",
+      "supervised-learning"
+    ],
+    "applications": [
+      "Tabular data",
+      "Basic classifiers",
+      "Heads on top of CNN/Transformer"
+    ],
+    "sources": [
+      {
+        "title": "Rumelhart, D. E., Hinton, G. E., & Williams, R. J. Learning representations by back-propagating errors. Nature, 1986.",
+        "url": "https://doi.org/10.1038/323533a0"
+      }
+    ],
+    "colab_url": "https://colab.research.google.com/drive/142PMamBioQdMBTc2r2J3WC_Qf-nde0Ft#scrollTo=20a5c011",
+    "order": 2,
+    "col": 0,
+    "row": 1
+  },
+  {
+    "id": "lenet",
+    "name": "LeNet",
+    "abbreviation": "LeNet",
+    "year": 1998,
+    "authors": "Yann LeCun et al.",
+    "family_id": "cnn",
+    "task": "Handwritten character recognition",
+    "description": "A classic convolutional network for digits and symbols. Takes the layer idea from MLP but replaces dense connections with local convolutions. Became the prototype for modern CNNs: lines from it lead to AlexNet and the whole vision model family.",
+    "innovations": [
+      "Practical end-to-end CNN architecture",
+      "Alternating convolution and pooling",
+      "Use of spatial locality of pixels"
+    ],
+    "problem": "MLP on pixels generalizes poorly and requires too many parameters; LeNet introduces an inductive bias for images.",
+    "principle": "Convolutional filters extract local features; pooling reduces resolution; fully connected layers classify. Key mechanisms: convolution, pooling, backpropagation.",
+    "mechanisms": [
+      "convolution",
+      "pooling",
+      "backpropagation"
+    ],
+    "applications": [
+      "OCR",
+      "Digit recognition (MNIST)",
+      "Canonical CNN teaching example"
+    ],
+    "sources": [
+      {
+        "title": "LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. Gradient-Based Learning Applied to Document Recognition. Proc. IEEE, 1998.",
+        "url": "https://doi.org/10.1109/5.726791"
+      }
+    ],
+    "colab_url": null,
+    "order": 3,
+    "col": 0,
+    "row": 2
+  },
+  {
+    "id": "alexnet",
+    "name": "AlexNet",
+    "abbreviation": "AlexNet",
+    "year": 2012,
+    "authors": "Krizhevsky, Sutskever, Hinton",
+    "family_id": "cnn",
+    "task": "Large-scale image classification",
+    "description": "A deep CNN that won ImageNet 2012 and launched the modern deep learning era in vision. Extends LeNet to substantially greater depth and data; directly influences VGG, Inception, and later detectors/segmenters.",
+    "innovations": [
+      "Deep CNN on GPU for ImageNet",
+      "ReLU and Dropout in a large model",
+      "Demonstration of scalable training on big data"
+    ],
+    "problem": "Small networks like LeNet are insufficient for complex natural images.",
+    "principle": "A stack of convolutions and pooling extracts a feature hierarchy; end-to-end training on GPU. Key mechanisms: convolution, relu, dropout, supervised-learning.",
+    "mechanisms": [
+      "convolution",
+      "relu",
+      "dropout",
+      "supervised-learning"
+    ],
+    "applications": [
+      "ImageNet classification",
+      "Transfer learning backbone",
+      "Foundation for detection"
+    ],
+    "sources": [
+      {
+        "title": "Krizhevsky, A., Sutskever, I., & Hinton, G. E. ImageNet Classification with Deep Convolutional Neural Networks. NeurIPS, 2012.",
+        "url": "https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+      }
+    ],
+    "colab_url": null,
+    "order": 4,
+    "col": 0,
+    "row": 3
+  },
+  {
+    "id": "vgg",
+    "name": "VGG",
+    "abbreviation": "VGG",
+    "year": 2014,
+    "authors": "Simonyan & Zisserman (Oxford VGG)",
+    "family_id": "cnn",
+    "task": "Image classification",
+    "description": "A deep CNN built from uniform 3×3 convolution blocks. Simplifies and deepens the AlexNet line; becomes a popular backbone and influences ResNet, FCN, and detectors.",
+    "innovations": [
+      "Very deep stacks of small 3×3 convolutions",
+      "Simple repeatable block design",
+      "Strong pretrained backbone for transfer learning"
+    ],
+    "problem": "Need a deeper, more systematic alternative to AlexNet's heterogeneous layers.",
+    "principle": "A sequence of identical convolutional blocks grows the receptive field with controlled complexity. Key mechanisms: convolution, pooling, transfer-learning.",
+    "mechanisms": [
+      "convolution",
+      "pooling",
+      "transfer-learning"
+    ],
+    "applications": [
+      "Classification",
+      "Feature extractor",
+      "Segmentation and detection as backbone"
+    ],
+    "sources": [
+      {
+        "title": "Simonyan, K., & Zisserman, A. Very Deep Convolutional Networks for Large-Scale Image Recognition. ICLR, 2015.",
+        "url": "https://arxiv.org/abs/1409.1556"
+      }
+    ],
+    "colab_url": null,
+    "order": 5,
+    "col": 1,
+    "row": 4
+  },
+  {
+    "id": "inception",
+    "name": "Inception",
+    "abbreviation": "GoogLeNet",
+    "year": 2014,
+    "authors": "Szegedy et al. (Google)",
+    "family_id": "cnn",
+    "task": "Efficient image classification",
+    "description": "Architecture with parallel branches of different receptive fields (Inception module). Extends AlexNet toward computational efficiency; multi-scale block ideas later appear in EfficientNet and modern CNNs.",
+    "innovations": [
+      "Inception module with parallel convolutions",
+      "1×1 convolutions for channel compression",
+      "Depth with moderate computational cost"
+    ],
+    "problem": "Naively increasing filter size and depth is too expensive.",
+    "principle": "At each level, features of different scales are extracted simultaneously, then merged. Key mechanisms: convolution, bottleneck, multi-scale.",
+    "mechanisms": [
+      "convolution",
+      "bottleneck",
+      "multi-scale"
+    ],
+    "applications": [
+      "ImageNet",
+      "Efficient vision backbones",
+      "Mobile/server classifiers"
+    ],
+    "sources": [
+      {
+        "title": "Szegedy, C. et al. Going Deeper with Convolutions. CVPR, 2015.",
+        "url": "https://arxiv.org/abs/1409.4842"
+      }
+    ],
+    "colab_url": null,
+    "order": 6,
+    "col": 2,
+    "row": 4
+  },
+  {
+    "id": "resnet",
+    "name": "ResNet",
+    "abbreviation": "ResNet",
+    "year": 2015,
+    "authors": "He, Zhang, Ren, Sun (Microsoft Research)",
+    "family_id": "cnn",
+    "task": "Training very deep networks",
+    "description": "Introduces residual (skip) connections that allow stable training of networks with hundreds of layers. Inherits depth from VGG/Inception and becomes the standard backbone for detection, segmentation, EfficientNet, and many later models.",
+    "innovations": [
+      "Residual learning and identity shortcuts",
+      "Practical depth of 50–152+ layers",
+      "Stabilization of gradient flow"
+    ],
+    "problem": "Accuracy degrades when depth increases in ordinary networks.",
+    "principle": "The block learns a residual F(x), and the output is x + F(x). Key mechanisms: residual-connections, batch-normalization, convolution.",
+    "mechanisms": [
+      "residual-connections",
+      "batch-normalization",
+      "convolution"
+    ],
+    "applications": [
+      "Classification",
+      "Backbone for Faster R-CNN / segmentation",
+      "Transfer learning"
+    ],
+    "sources": [
+      {
+        "title": "He, K., Zhang, X., Ren, S., & Sun, J. Deep Residual Learning for Image Recognition. CVPR, 2016.",
+        "url": "https://arxiv.org/abs/1512.03385"
+      }
+    ],
+    "colab_url": null,
+    "order": 7,
+    "col": 1,
+    "row": 5
+  },
+  {
+    "id": "mobilenet",
+    "name": "MobileNet",
+    "abbreviation": "MobileNet",
+    "year": 2017,
+    "authors": "Howard et al. (Google)",
+    "family_id": "cnn",
+    "task": "Efficient vision on devices",
+    "description": "A family of lightweight CNNs based on depthwise separable convolutions. Uses ideas from ResNet/modern CNNs but optimizes latency and model size; influences EfficientNet and mobile pipelines.",
+    "innovations": [
+      "Depthwise separable convolutions as the core",
+      "Width/resolution multipliers",
+      "Accuracy–speed balance on edge devices"
+    ],
+    "problem": "Standard CNNs are too heavy for phones and embedded systems.",
+    "principle": "Separates spatial and channel filtering, sharply reducing the number of operations. Key mechanisms: convolution, bottleneck, efficiency-scaling.",
+    "mechanisms": [
+      "convolution",
+      "bottleneck",
+      "efficiency-scaling"
+    ],
+    "applications": [
+      "Mobile vision",
+      "On-device inference",
+      "Lightweight detectors"
+    ],
+    "sources": [
+      {
+        "title": "Howard, A. G. et al. MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications. 2017.",
+        "url": "https://arxiv.org/abs/1704.04861"
+      }
+    ],
+    "colab_url": null,
+    "order": 8,
+    "col": 0,
+    "row": 6
+  },
+  {
+    "id": "efficientnet",
+    "name": "EfficientNet",
+    "abbreviation": "EffNet",
+    "year": 2019,
+    "authors": "Tan & Le (Google Brain)",
+    "family_id": "cnn",
+    "task": "Scalable efficient classification",
+    "description": "Proposes compound scaling of depth, width, and resolution. Combines efficient blocks (in the spirit of MobileNet/Inception) and residual CNNs; sets a Pareto-front benchmark for accuracy/FLOPs in the CNN era.",
+    "innovations": [
+      "Compound scaling (depth/width/resolution)",
+      "Strong balance of accuracy and compute cost",
+      "Model family from B0 to Bx"
+    ],
+    "problem": "Scaling networks ad hoc gives a suboptimal trade-off.",
+    "principle": "Jointly scales three model dimensions by a fixed coefficient. Key mechanisms: efficiency-scaling, residual-connections, convolution.",
+    "mechanisms": [
+      "efficiency-scaling",
+      "residual-connections",
+      "convolution"
+    ],
+    "applications": [
+      "Classification",
+      "Transfer learning",
+      "Efficient production models"
+    ],
+    "sources": [
+      {
+        "title": "Tan, M., & Le, Q. EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks. ICML, 2019.",
+        "url": "https://arxiv.org/abs/1905.11946"
+      }
+    ],
+    "colab_url": null,
+    "order": 9,
+    "col": 1,
+    "row": 7
+  },
+  {
+    "id": "fcn",
+    "name": "Fully Convolutional Network",
+    "abbreviation": "FCN",
+    "year": 2015,
+    "authors": "Long, Shelhamer, Darrell",
+    "family_id": "cnn",
+    "task": "Semantic segmentation",
+    "description": "Turns classification CNNs into a fully convolutional form for dense per-pixel predictions. Inherits VGG/AlexNet backbones and opens the path to U-Net and modern segmenters.",
+    "innovations": [
+      "Replacing FC layers with convolutions",
+      "Upsampling / skip fusion for dense labeling",
+      "End-to-end segmentation at arbitrary input size"
+    ],
+    "problem": "Classifiers give one label per image, not a class map.",
+    "principle": "The encoder extracts features; the decoder restores spatial resolution. Key mechanisms: convolution, skip-connections, encoder-decoder.",
+    "mechanisms": [
+      "convolution",
+      "skip-connections",
+      "encoder-decoder"
+    ],
+    "applications": [
+      "Semantic segmentation",
+      "Scene parsing",
+      "Precursor to U-Net"
+    ],
+    "sources": [
+      {
+        "title": "Long, J., Shelhamer, E., & Darrell, T. Fully Convolutional Networks for Semantic Segmentation. CVPR, 2015.",
+        "url": "https://arxiv.org/abs/1411.4038"
+      }
+    ],
+    "colab_url": null,
+    "order": 10,
+    "col": 3,
+    "row": 5
+  },
+  {
+    "id": "unet",
+    "name": "U-Net",
+    "abbreviation": "U-Net",
+    "year": 2015,
+    "authors": "Ronneberger, Fischer, Brox",
+    "family_id": "cnn",
+    "task": "Segmentation (especially biomedical)",
+    "description": "Symmetric encoder–decoder with skip connections between levels. Extends FCN for precise localization with limited data; widely used in medicine and as the basis for many segmentation networks.",
+    "innovations": [
+      "U-shaped design with skips at every level",
+      "Strong boundary localization",
+      "Efficiency on small datasets with augmentation"
+    ],
+    "problem": "Need precise segmentation with scarce labeled medical data.",
+    "principle": "The contracting path encodes context; the expanding path recovers details; skips pass high-frequency information. Key mechanisms: encoder-decoder, skip-connections, convolution.",
+    "mechanisms": [
+      "encoder-decoder",
+      "skip-connections",
+      "convolution"
+    ],
+    "applications": [
+      "Medical segmentation",
+      "Satellite imagery",
+      "Dense prediction"
+    ],
+    "sources": [
+      {
+        "title": "Ronneberger, O., Fischer, P., & Brox, T. U-Net: Convolutional Networks for Biomedical Image Segmentation. MICCAI, 2015.",
+        "url": "https://arxiv.org/abs/1505.04597"
+      }
+    ],
+    "colab_url": null,
+    "order": 11,
+    "col": 3,
+    "row": 6
+  },
+  {
+    "id": "faster-rcnn",
+    "name": "Faster R-CNN",
+    "abbreviation": "Faster R-CNN",
+    "year": 2015,
+    "authors": "Ren, He, Girshick, Sun",
+    "family_id": "cnn",
+    "task": "Object detection",
+    "description": "Two-stage detector with a Region Proposal Network. Uses a CNN backbone (often VGG/ResNet) and sets a strong accuracy benchmark; exists in parallel with one-stage YOLO.",
+    "innovations": [
+      "Region Proposal Network (RPN)",
+      "Near real-time two-stage detection",
+      "Joint training of proposals and classification"
+    ],
+    "problem": "External proposals (Selective Search) were a speed bottleneck.",
+    "principle": "The backbone extracts a feature map; the RPN proposes regions; the head classifies and refines boxes. Key mechanisms: convolution, transfer-learning, region-proposal.",
+    "mechanisms": [
+      "convolution",
+      "transfer-learning",
+      "region-proposal"
+    ],
+    "applications": [
+      "Object detection",
+      "Instance pipelines",
+      "COCO/VOC benchmarks"
+    ],
+    "sources": [
+      {
+        "title": "Ren, S., He, K., Girshick, R., & Sun, J. Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks. NeurIPS, 2015.",
+        "url": "https://arxiv.org/abs/1506.01497"
+      }
+    ],
+    "colab_url": null,
+    "order": 12,
+    "col": 4,
+    "row": 5
+  },
+  {
+    "id": "yolo",
+    "name": "YOLO",
+    "abbreviation": "YOLO",
+    "year": 2016,
+    "authors": "Redmon et al.",
+    "family_id": "cnn",
+    "task": "One-stage object detection",
+    "description": "Formulates detection as a single regression pass over a grid. Alternative to the R-CNN line: faster and simpler for real-time use; inspired by CNN classifiers and localization.",
+    "innovations": [
+      "Single pass from image to boxes and classes",
+      "Strong focus on latency",
+      "Simple formulation of detection as regression"
+    ],
+    "problem": "Two-stage detectors are complex and slower for real-time use.",
+    "principle": "The image is divided into a grid; each cell predicts objects and coordinates. Key mechanisms: convolution, multi-scale, supervised-learning.",
+    "mechanisms": [
+      "convolution",
+      "multi-scale",
+      "supervised-learning"
+    ],
+    "applications": [
+      "Video analytics",
+      "Robotics",
+      "Real-time detection"
+    ],
+    "sources": [
+      {
+        "title": "Redmon, J., Divvala, S., Girshick, R., & Farhadi, A. You Only Look Once: Unified, Real-Time Object Detection. CVPR, 2016.",
+        "url": "https://arxiv.org/abs/1506.02640"
+      }
+    ],
+    "colab_url": null,
+    "order": 13,
+    "col": 4,
+    "row": 6
+  },
+  {
+    "id": "rnn-vanilla",
+    "name": "Recurrent Neural Network",
+    "abbreviation": "RNN",
+    "year": 1990,
+    "authors": "Elman / Jordan and later work (classic RNN)",
+    "family_id": "rnn",
+    "task": "Sequence modeling",
+    "description": "A network with hidden state passed through time. The basic idea of sequential modeling; LSTM/GRU descend from it to address vanishing gradients on long dependencies.",
+    "innovations": [
+      "Shared weights over time",
+      "Hidden state as memory",
+      "Unified framework for sequences"
+    ],
+    "problem": "Hard to train on long dependencies due to vanishing/exploding gradients.",
+    "principle": "At each step the hidden state updates as h_t = f(x_t, h_{t-1}). Key mechanisms: sequential-modeling, backpropagation-through-time, activation-functions.",
+    "mechanisms": [
+      "sequential-modeling",
+      "backpropagation-through-time",
+      "activation-functions"
+    ],
+    "applications": [
+      "Language modeling (historically)",
+      "Time series",
+      "Teaching comparisons with LSTM"
+    ],
+    "sources": [
+      {
+        "title": "Elman, J. L. Finding Structure in Time. Cognitive Science, 1990.",
+        "url": "https://doi.org/10.1207/s15516709cog1402_1"
+      }
+    ],
+    "colab_url": "https://colab.research.google.com/drive/1cBuQlpdQMtya7_aaVThpDGiIwhUZA3JK?usp=sharing#scrollTo=MZHo5r71PENY",
+    "order": 14,
+    "col": 0,
+    "row": 2
+  },
+  {
+    "id": "lstm",
+    "name": "Long Short-Term Memory",
+    "abbreviation": "LSTM",
+    "year": 1997,
+    "authors": "Hochreiter & Schmidhuber",
+    "family_id": "rnn",
+    "task": "Long-range dependencies in sequences",
+    "description": "Recurrent cell with gates and cell state. Extends vanilla RNN and became the NLP/speech standard before Transformer; underlies Seq2Seq and many practical systems.",
+    "innovations": [
+      "Gates (input/forget/output)",
+      "Cell state for long-term memory",
+      "Practical training on long sequences"
+    ],
+    "problem": "Vanilla RNN poorly retains information over long distances.",
+    "principle": "Gates control writing, erasing, and reading from the cell memory. Key mechanisms: gating, sequential-modeling, backpropagation-through-time.",
+    "mechanisms": [
+      "gating",
+      "sequential-modeling",
+      "backpropagation-through-time"
+    ],
+    "applications": [
+      "Machine translation (pre-Transformer)",
+      "Speech",
+      "Time series"
+    ],
+    "sources": [
+      {
+        "title": "Hochreiter, S., & Schmidhuber, J. Long Short-Term Memory. Neural Computation, 1997.",
+        "url": "https://doi.org/10.1162/neco.1997.9.8.1735"
+      }
+    ],
+    "colab_url": "https://colab.research.google.com/drive/1cBuQlpdQMtya7_aaVThpDGiIwhUZA3JK?usp=sharing#scrollTo=MZHo5r71PENY",
+    "order": 15,
+    "col": 0,
+    "row": 3
+  },
+  {
+    "id": "gru",
+    "name": "Gated Recurrent Unit",
+    "abbreviation": "GRU",
+    "year": 2014,
+    "authors": "Cho et al.",
+    "family_id": "rnn",
+    "task": "Efficient sequence modeling",
+    "description": "A simplified gated cell relative to LSTM. Inherits the gating idea and is often used in Seq2Seq as a lighter alternative to LSTM.",
+    "innovations": [
+      "Fewer parameters than LSTM",
+      "Update/reset gates",
+      "Competitive accuracy on many NLP tasks of its era"
+    ],
+    "problem": "Need a more compact gated memory without losing quality.",
+    "principle": "Combines forgetting and updating in fewer gates. Key mechanisms: gating, sequential-modeling, encoder-decoder.",
+    "mechanisms": [
+      "gating",
+      "sequential-modeling",
+      "encoder-decoder"
+    ],
+    "applications": [
+      "NMT",
+      "Sequence labeling",
+      "Lightweight RNN pipelines"
+    ],
+    "sources": [
+      {
+        "title": "Cho, K. et al. Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation. EMNLP, 2014.",
+        "url": "https://arxiv.org/abs/1406.1078"
+      }
+    ],
+    "colab_url": "https://colab.research.google.com/drive/1cBuQlpdQMtya7_aaVThpDGiIwhUZA3JK?usp=sharing#scrollTo=MZHo5r71PENY",
+    "order": 16,
+    "col": 1,
+    "row": 4
+  },
+  {
+    "id": "seq2seq",
+    "name": "Sequence-to-Sequence",
+    "abbreviation": "Seq2Seq",
+    "year": 2014,
+    "authors": "Sutskever, Vinyals, Le / Cho et al.",
+    "family_id": "rnn",
+    "task": "Sequence transduction (translation and more)",
+    "description": "Encoder–decoder on RNN/LSTM/GRU: the input is encoded into a vector, the decoder generates the output. Inherits LSTM/GRU and leads directly to Attention and then Transformer.",
+    "innovations": [
+      "Unified encoder–decoder for variable lengths",
+      "End-to-end NMT framework",
+      "Contextual representation of the full input sequence"
+    ],
+    "problem": "Need a general mechanism to map one sequence to another.",
+    "principle": "The encoder compresses the input; the decoder autoregressively generates the output starting from the final state. Key mechanisms: encoder-decoder, sequential-modeling, autoregressive-generation.",
+    "mechanisms": [
+      "encoder-decoder",
+      "sequential-modeling",
+      "autoregressive-generation"
+    ],
+    "applications": [
+      "Machine translation",
+      "Summarization",
+      "Dialogue systems (historically)"
+    ],
+    "sources": [
+      {
+        "title": "Sutskever, I., Vinyals, O., & Le, Q. V. Sequence to Sequence Learning with Neural Networks. NeurIPS, 2014.",
+        "url": "https://arxiv.org/abs/1409.3215"
+      }
+    ],
+    "colab_url": null,
+    "order": 17,
+    "col": 0,
+    "row": 4
+  },
+  {
+    "id": "bahdanau",
+    "name": "Bahdanau Attention",
+    "abbreviation": "Attention",
+    "year": 2015,
+    "authors": "Bahdanau, Cho, Bengio",
+    "family_id": "rnn",
+    "task": "Alignment in encoder–decoder translation",
+    "description": "Adds soft attention to Seq2Seq: at each step the decoder attends to relevant encoder states. A key bridge from RNN to Transformer.",
+    "innovations": [
+      "Additive attention for NMT",
+      "Soft source–target alignment",
+      "Removes the bottleneck of a single context vector"
+    ],
+    "problem": "Seq2Seq's fixed vector loses information on long phrases.",
+    "principle": "Attention weights distribute importance across input positions for the current decoder step. Key mechanisms: attention, encoder-decoder, sequential-modeling.",
+    "mechanisms": [
+      "attention",
+      "encoder-decoder",
+      "sequential-modeling"
+    ],
+    "applications": [
+      "Neural machine translation",
+      "Sequence transduction",
+      "Precursor to self-attention"
+    ],
+    "sources": [
+      {
+        "title": "Bahdanau, D., Cho, K., & Bengio, Y. Neural Machine Translation by Jointly Learning to Align and Translate. ICLR, 2015.",
+        "url": "https://arxiv.org/abs/1409.0473"
+      }
+    ],
+    "colab_url": null,
+    "order": 18,
+    "col": 0,
+    "row": 5
+  },
+  {
+    "id": "transformer",
+    "name": "Transformer",
+    "abbreviation": "Transformer",
+    "year": 2017,
+    "authors": "Vaswani et al. (Google Brain)",
+    "family_id": "transformer",
+    "task": "Sequence transduction without recurrence",
+    "description": "Architecture built entirely on attention (self-attention + cross-attention). Inherits attention ideas from Bahdanau/Seq2Seq but removes the RNN requirement; gives rise to BERT, GPT, ViT, and the modern NLP/multimodal stack.",
+    "innovations": [
+      "Self-attention as the main computational block",
+      "Parallel training on sequences",
+      "Positional encodings instead of recurrence"
+    ],
+    "problem": "RNNs parallelize poorly and limit effective context length.",
+    "principle": "Each token attends to all others via Query/Key/Value; multi-head attention and FFN form a layer. Key mechanisms: self-attention, positional-encoding, layer-normalization, encoder-decoder.",
+    "mechanisms": [
+      "self-attention",
+      "positional-encoding",
+      "layer-normalization",
+      "encoder-decoder"
+    ],
+    "applications": [
+      "Translation",
+      "Language models",
+      "Foundation for foundation models"
+    ],
+    "sources": [
+      {
+        "title": "Vaswani, A. et al. Attention Is All You Need. NeurIPS, 2017.",
+        "url": "https://arxiv.org/abs/1706.03762"
+      }
+    ],
+    "colab_url": "https://colab.research.google.com/drive/1DAgxjYYaMkaxtC0XOI0HVj6-I7Z1KFml?usp=sharing",
+    "order": 19,
+    "col": 0,
+    "row": 6
+  },
+  {
+    "id": "bert",
+    "name": "BERT",
+    "abbreviation": "BERT",
+    "year": 2018,
+    "authors": "Devlin et al. (Google AI)",
+    "family_id": "transformer",
+    "task": "Bidirectional language pretraining",
+    "description": "Encoder-only Transformer with MLM/NSP pretraining. Extends Transformer for text understanding; defines the pretrain–finetune paradigm and influences encoder models and multimodal analogs.",
+    "innovations": [
+      "Masked Language Modeling",
+      "Deep bidirectional context",
+      "Unified fine-tuning across a wide range of NLP tasks"
+    ],
+    "problem": "Autoregressive LMs see only left context; strong representations are needed for NLU.",
+    "principle": "The model reconstructs masked tokens, learning bidirectional context. Key mechanisms: self-attention, pretraining, transfer-learning, tokenization.",
+    "mechanisms": [
+      "self-attention",
+      "pretraining",
+      "transfer-learning",
+      "tokenization"
+    ],
+    "applications": [
+      "Text classification",
+      "QA",
+      "NER and NLU pipelines"
+    ],
+    "sources": [
+      {
+        "title": "Devlin, J. et al. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. NAACL, 2019.",
+        "url": "https://arxiv.org/abs/1810.04805"
+      }
+    ],
+    "colab_url": null,
+    "order": 20,
+    "col": 0,
+    "row": 7
+  },
+  {
+    "id": "gpt",
+    "name": "GPT",
+    "abbreviation": "GPT",
+    "year": 2018,
+    "authors": "Radford et al. (OpenAI)",
+    "family_id": "transformer",
+    "task": "Autoregressive language modeling",
+    "description": "Decoder-only Transformer trained to predict the next token. Inherits Transformer and opens the generative LLM line; scaling ideas lead to modern foundation models and multimodal systems like CLIP+LLM.",
+    "innovations": [
+      "Large unsupervised pretraining + fine-tuning/prompting",
+      "Decoder-only stack for generation",
+      "Scaling data and parameters as a path to capability"
+    ],
+    "problem": "Need a universal generative language model with transfer to downstream tasks.",
+    "principle": "The model maximizes next-token probability given left context. Key mechanisms: self-attention, autoregressive-generation, pretraining, tokenization.",
+    "mechanisms": [
+      "self-attention",
+      "autoregressive-generation",
+      "pretraining",
+      "tokenization"
+    ],
+    "applications": [
+      "Text generation",
+      "Dialogue systems",
+      "Few-shot/zero-shot NLP"
+    ],
+    "sources": [
+      {
+        "title": "Radford, A. et al. Improving Language Understanding by Generative Pre-Training. OpenAI, 2018.",
+        "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf"
+      }
+    ],
+    "colab_url": null,
+    "order": 21,
+    "col": 1,
+    "row": 7
+  },
+  {
+    "id": "vit",
+    "name": "Vision Transformer",
+    "abbreviation": "ViT",
+    "year": 2020,
+    "authors": "Dosovitskiy et al. (Google Research)",
+    "family_id": "transformer",
+    "task": "Image classification via patches",
+    "description": "Applies a Transformer encoder to a sequence of image patches. Brings Transformer/BERT ideas to vision and becomes the basis for many modern visual and multimodal models (including CLIP).",
+    "innovations": [
+      "Image as a sequence of patches",
+      "Scalable Transformer backbone for vision",
+      "Competitive with CNNs at large data scale"
+    ],
+    "problem": "CNN inductive bias is not always optimal with huge datasets.",
+    "principle": "Patches are linearly projected into tokens; then a standard Transformer encoder follows. Key mechanisms: self-attention, tokenization, pretraining, positional-encoding.",
+    "mechanisms": [
+      "self-attention",
+      "tokenization",
+      "pretraining",
+      "positional-encoding"
+    ],
+    "applications": [
+      "Image classification",
+      "Vision backbone",
+      "Multimodal encoders"
+    ],
+    "sources": [
+      {
+        "title": "Dosovitskiy, A. et al. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. ICLR, 2021.",
+        "url": "https://arxiv.org/abs/2010.11929"
+      }
+    ],
+    "colab_url": null,
+    "order": 22,
+    "col": 2,
+    "row": 8
+  },
+  {
+    "id": "gcn",
+    "name": "Graph Convolutional Network",
+    "abbreviation": "GCN",
+    "year": 2017,
+    "authors": "Kipf & Welling",
+    "family_id": "gnn",
+    "task": "Learning representations on graphs",
+    "description": "Spectrally motivated graph convolution via neighbor averaging. A foundational modern GNN; GraphSAGE (sampling) and GAT (edge attention) develop from it.",
+    "innovations": [
+      "Simple efficient graph convolution",
+      "Semi-supervised learning on nodes",
+      "Bridge between spectral and spatial GNNs"
+    ],
+    "problem": "Ordinary CNN/MLP do not account for arbitrary connection topology.",
+    "principle": "A node representation updates by aggregating neighbor and self features. Key mechanisms: message-passing, graph-representation, supervised-learning.",
+    "mechanisms": [
+      "message-passing",
+      "graph-representation",
+      "supervised-learning"
+    ],
+    "applications": [
+      "Node classification",
+      "Citation networks",
+      "Basic GNN benchmark"
+    ],
+    "sources": [
+      {
+        "title": "Kipf, T. N., & Welling, M. Semi-Supervised Classification with Graph Convolutional Networks. ICLR, 2017.",
+        "url": "https://arxiv.org/abs/1609.02907"
+      }
+    ],
+    "colab_url": null,
+    "order": 23,
+    "col": 0,
+    "row": 6
+  },
+  {
+    "id": "graphsage",
+    "name": "GraphSAGE",
+    "abbreviation": "GraphSAGE",
+    "year": 2017,
+    "authors": "Hamilton, Ying, Leskovec",
+    "family_id": "gnn",
+    "task": "Inductive learning on large graphs",
+    "description": "Samples and aggregates node neighborhoods, enabling generalization to new vertices. Extends GCN message passing into an inductive, scalable form.",
+    "innovations": [
+      "Inductive node representation learning",
+      "Neighbor sampling",
+      "Different aggregators (mean/LSTM/pool)"
+    ],
+    "problem": "Transductive GCN scales poorly and does not generalize to unseen nodes.",
+    "principle": "For each node, a neighborhood is sampled and aggregated into an embedding. Key mechanisms: message-passing, graph-representation, sampling.",
+    "mechanisms": [
+      "message-passing",
+      "graph-representation",
+      "sampling"
+    ],
+    "applications": [
+      "Large graphs",
+      "Recommendations",
+      "Inductive tasks"
+    ],
+    "sources": [
+      {
+        "title": "Hamilton, W., Ying, R., & Leskovec, J. Inductive Representation Learning on Large Graphs. NeurIPS, 2017.",
+        "url": "https://arxiv.org/abs/1706.02216"
+      }
+    ],
+    "colab_url": null,
+    "order": 24,
+    "col": 0,
+    "row": 7
+  },
+  {
+    "id": "gat",
+    "name": "Graph Attention Network",
+    "abbreviation": "GAT",
+    "year": 2018,
+    "authors": "Veličković et al.",
+    "family_id": "gnn",
+    "task": "Adaptive neighbor aggregation on graphs",
+    "description": "Introduces attention weights on edges during message passing. Connects GCN and attention ideas; shows how NLP mechanisms transfer to graphs.",
+    "innovations": [
+      "Masked self-attention on node neighborhoods",
+      "Different weights for different neighbors",
+      "Multi-head attention in GNNs"
+    ],
+    "problem": "Uniform neighbor averaging in GCN ignores varying neighbor importance.",
+    "principle": "Attention coefficients determine each neighbor's contribution to the new node representation. Key mechanisms: attention, message-passing, graph-representation.",
+    "mechanisms": [
+      "attention",
+      "message-passing",
+      "graph-representation"
+    ],
+    "applications": [
+      "Node classification",
+      "Graph benchmarks",
+      "Interpretable aggregation"
+    ],
+    "sources": [
+      {
+        "title": "Veličković, P. et al. Graph Attention Networks. ICLR, 2018.",
+        "url": "https://arxiv.org/abs/1710.10903"
+      }
+    ],
+    "colab_url": null,
+    "order": 25,
+    "col": 1,
+    "row": 7
+  },
+  {
+    "id": "autoencoder",
+    "name": "Autoencoder",
+    "abbreviation": "AE",
+    "year": 1986,
+    "authors": "Rumelhart et al. / modern representation learning line",
+    "family_id": "generative",
+    "task": "Data compression and reconstruction",
+    "description": "The encoder compresses input into a latent code; the decoder reconstructs the data. A basic generative–reconstruction idea; leads to VAE and influences feature representation in unsupervised learning.",
+    "innovations": [
+      "Narrow hidden representation (bottleneck)",
+      "Label-free training via reconstruction",
+      "Basis for denoising/variational variants"
+    ],
+    "problem": "Need compact representations without manual labeling.",
+    "principle": "Reconstruction error between input and output is minimized. Key mechanisms: encoder-decoder, bottleneck, unsupervised-learning.",
+    "mechanisms": [
+      "encoder-decoder",
+      "bottleneck",
+      "unsupervised-learning"
+    ],
+    "applications": [
+      "Dimensionality reduction",
+      "Anomaly detection",
+      "Feature pretraining"
+    ],
+    "sources": [
+      {
+        "title": "Hinton, G. E., & Salakhutdinov, R. R. Reducing the Dimensionality of Data with Neural Networks. Science, 2006.",
+        "url": "https://doi.org/10.1126/science.1127647"
+      }
+    ],
+    "colab_url": null,
+    "order": 26,
+    "col": 0,
+    "row": 1
+  },
+  {
+    "id": "vae",
+    "name": "Variational Autoencoder",
+    "abbreviation": "VAE",
+    "year": 2013,
+    "authors": "Kingma & Welling",
+    "family_id": "generative",
+    "task": "Probabilistic generation via latent space",
+    "description": "Probabilistic extension of the autoencoder with a regularized latent distribution. Inherits AE and provides a powerful latent-variable framework; sits alongside GAN/DDPM in the generative family.",
+    "innovations": [
+      "ELBO and reparameterization trick",
+      "Continuous structured latent space",
+      "Principled probabilistic generation"
+    ],
+    "problem": "A plain AE poorly defines a generative model in latent space.",
+    "principle": "The encoder predicts distribution parameters; a latent sample is decoded into data. Key mechanisms: variational-inference, encoder-decoder, unsupervised-learning.",
+    "mechanisms": [
+      "variational-inference",
+      "encoder-decoder",
+      "unsupervised-learning"
+    ],
+    "applications": [
+      "Image generation",
+      "Latent interpolation",
+      "Anomalies and density models"
+    ],
+    "sources": [
+      {
+        "title": "Kingma, D. P., & Welling, M. Auto-Encoding Variational Bayes. ICLR, 2014.",
+        "url": "https://arxiv.org/abs/1312.6114"
+      }
+    ],
+    "colab_url": null,
+    "order": 27,
+    "col": 0,
+    "row": 4
+  },
+  {
+    "id": "gan",
+    "name": "Generative Adversarial Network",
+    "abbreviation": "GAN",
+    "year": 2014,
+    "authors": "Goodfellow et al.",
+    "family_id": "generative",
+    "task": "Adversarial data generation",
+    "description": "A game between generator and discriminator. Alternative to VAE's explicit density; for years set the standard for realistic image generation and influenced the whole generative line up to diffusion.",
+    "innovations": [
+      "Adversarial training of two networks",
+      "High visual realism of samples",
+      "New formulation of generative learning"
+    ],
+    "problem": "Explicit density models often produced blurry samples.",
+    "principle": "The generator learns to fool the discriminator that separates real from fake. Key mechanisms: adversarial-training, unsupervised-learning, generator-discriminator.",
+    "mechanisms": [
+      "adversarial-training",
+      "unsupervised-learning",
+      "generator-discriminator"
+    ],
+    "applications": [
+      "Image synthesis",
+      "Style transfer / image editing",
+      "Data augmentation"
+    ],
+    "sources": [
+      {
+        "title": "Goodfellow, I. et al. Generative Adversarial Nets. NeurIPS, 2014.",
+        "url": "https://arxiv.org/abs/1406.2661"
+      }
+    ],
+    "colab_url": null,
+    "order": 28,
+    "col": 1,
+    "row": 4
+  },
+  {
+    "id": "ddpm",
+    "name": "Denoising Diffusion Probabilistic Models",
+    "abbreviation": "DDPM",
+    "year": 2020,
+    "authors": "Ho, Jain, Abbeel",
+    "family_id": "generative",
+    "task": "Generation via diffusion process",
+    "description": "Models gradually noising data and learn to denoise. Inherit the generative goal of AE/VAE/GAN but through probabilistic diffusion; became the basis for modern image generators.",
+    "innovations": [
+      "Forward and reverse diffusion process",
+      "Stable training relative to many GANs",
+      "High sample quality on images"
+    ],
+    "problem": "Need stable high-quality generation without fragile adversarial equilibrium.",
+    "principle": "The network predicts noise/score at each reverse-process step. Key mechanisms: diffusion-process, unsupervised-learning, score-matching.",
+    "mechanisms": [
+      "diffusion-process",
+      "unsupervised-learning",
+      "score-matching"
+    ],
+    "applications": [
+      "Text-to-image",
+      "Image synthesis",
+      "Editing and inpainting"
+    ],
+    "sources": [
+      {
+        "title": "Ho, J., Jain, A., & Abbeel, P. Denoising Diffusion Probabilistic Models. NeurIPS, 2020.",
+        "url": "https://arxiv.org/abs/2006.11239"
+      }
+    ],
+    "colab_url": null,
+    "order": 29,
+    "col": 0,
+    "row": 8
+  },
+  {
+    "id": "clip",
+    "name": "CLIP",
+    "abbreviation": "CLIP",
+    "year": 2021,
+    "authors": "Radford et al. (OpenAI)",
+    "family_id": "multimodal",
+    "task": "Joint image–text representation",
+    "description": "Contrastive pretraining on image–text pairs. Combines a vision backbone (ResNet/ViT) and a text Transformer; a prominent multimodal foundation model with zero-shot transfer.",
+    "innovations": [
+      "Contrastive learning on web-scale image–text",
+      "Shared embedding space for two modalities",
+      "Strong zero-shot transfer"
+    ],
+    "problem": "Specialized vision models generalize poorly to new classes without fine-tuning.",
+    "principle": "Embeddings of correct pairs are pulled together and incorrect pairs pushed apart within a batch. Key mechanisms: contrastive-learning, pretraining, transfer-learning, tokenization.",
+    "mechanisms": [
+      "contrastive-learning",
+      "pretraining",
+      "transfer-learning",
+      "tokenization"
+    ],
+    "applications": [
+      "Zero-shot classification",
+      "Image–text retrieval",
+      "Multimodal systems"
+    ],
+    "sources": [
+      {
+        "title": "Radford, A. et al. Learning Transferable Visual Models From Natural Language Supervision. ICML, 2021.",
+        "url": "https://arxiv.org/abs/2103.00020"
+      }
+    ],
+    "colab_url": null,
+    "order": 30,
+    "col": 0,
+    "row": 9
+  }
+]

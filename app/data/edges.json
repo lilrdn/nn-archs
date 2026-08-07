@@ -1,0 +1,240 @@
+[
+  {
+    "id": "e1",
+    "source": "perceptron",
+    "target": "mlp",
+    "kind": "direct",
+    "note": "Nonlinearity + backpropagation: from a linear rule to multilayer networks."
+  },
+  {
+    "id": "e2",
+    "source": "mlp",
+    "target": "lenet",
+    "kind": "direct",
+    "note": "Spatial locality and weight sharing: fully connected layers become convolutions."
+  },
+  {
+    "id": "e3",
+    "source": "lenet",
+    "target": "alexnet",
+    "kind": "direct",
+    "note": "Deeper CNN + large data + GPU scaling of the LeNet design."
+  },
+  {
+    "id": "e4",
+    "source": "alexnet",
+    "target": "vgg",
+    "kind": "direct",
+    "note": "Deeper uniform 3×3 convolutional blocks."
+  },
+  {
+    "id": "e5",
+    "source": "alexnet",
+    "target": "inception",
+    "kind": "direct",
+    "note": "Multi-scale efficiency via parallel kernels and bottlenecks."
+  },
+  {
+    "id": "e6",
+    "source": "vgg",
+    "target": "resnet",
+    "kind": "direct",
+    "note": "Residual learning to solve degradation in very deep nets."
+  },
+  {
+    "id": "e7",
+    "source": "inception",
+    "target": "resnet",
+    "kind": "direct",
+    "note": "Deep efficient multi-scale blocks combine with residual shortcuts."
+  },
+  {
+    "id": "e8",
+    "source": "alexnet",
+    "target": "mobilenet",
+    "kind": "direct",
+    "note": "Edge-efficiency branch: depthwise separable convolutions."
+  },
+  {
+    "id": "e9",
+    "source": "mobilenet",
+    "target": "efficientnet",
+    "kind": "direct",
+    "note": "Balanced compound scaling of depth, width, and resolution."
+  },
+  {
+    "id": "e10",
+    "source": "alexnet",
+    "target": "fcn",
+    "kind": "direct",
+    "note": "Classification CNN hierarchy extended to dense per-pixel prediction."
+  },
+  {
+    "id": "e11",
+    "source": "fcn",
+    "target": "unet",
+    "kind": "direct",
+    "note": "Symmetric decoder with skip connections for precise localization."
+  },
+  {
+    "id": "e12",
+    "source": "alexnet",
+    "target": "yolo",
+    "kind": "direct",
+    "note": "One-stage real-time detection from CNN features."
+  },
+  {
+    "id": "e12b",
+    "source": "alexnet",
+    "target": "faster-rcnn",
+    "kind": "direct",
+    "note": "CNN features for object regions (R-CNN → Fast R-CNN → Faster R-CNN lineage condensed)."
+  },
+  {
+    "id": "e13",
+    "source": "mlp",
+    "target": "rnn-vanilla",
+    "kind": "direct",
+    "note": "State over time: sequential processing of ordered inputs."
+  },
+  {
+    "id": "e14",
+    "source": "rnn-vanilla",
+    "target": "lstm",
+    "kind": "direct",
+    "note": "Gated long-term memory for longer dependencies."
+  },
+  {
+    "id": "e15",
+    "source": "rnn-vanilla",
+    "target": "gru",
+    "kind": "direct",
+    "note": "Simpler gated memory with fewer parameters."
+  },
+  {
+    "id": "e16",
+    "source": "lstm",
+    "target": "seq2seq",
+    "kind": "direct",
+    "note": "Encoder–decoder sequence mapping with recurrent cells."
+  },
+  {
+    "id": "e17",
+    "source": "seq2seq",
+    "target": "bahdanau",
+    "kind": "direct",
+    "note": "Attention removes the fixed-vector bottleneck."
+  },
+  {
+    "id": "e18",
+    "source": "bahdanau",
+    "target": "transformer",
+    "kind": "direct",
+    "note": "Attention without recurrence: parallel global self-attention."
+  },
+  {
+    "id": "e19",
+    "source": "transformer",
+    "target": "bert",
+    "kind": "direct",
+    "note": "Bidirectional encoder pretraining."
+  },
+  {
+    "id": "e20",
+    "source": "transformer",
+    "target": "gpt",
+    "kind": "direct",
+    "note": "Autoregressive decoder scaling."
+  },
+  {
+    "id": "e21",
+    "source": "mlp",
+    "target": "gcn",
+    "kind": "direct",
+    "note": "Message passing on irregular relational structure."
+  },
+  {
+    "id": "e22",
+    "source": "gcn",
+    "target": "graphsage",
+    "kind": "direct",
+    "note": "Inductive neighborhood sampling for unseen nodes."
+  },
+  {
+    "id": "e23",
+    "source": "gcn",
+    "target": "gat",
+    "kind": "direct",
+    "note": "Learned neighbor importance via graph attention."
+  },
+  {
+    "id": "e24",
+    "source": "mlp",
+    "target": "autoencoder",
+    "kind": "direct",
+    "note": "Representation bottleneck for unsupervised compression."
+  },
+  {
+    "id": "e25",
+    "source": "autoencoder",
+    "target": "vae",
+    "kind": "direct",
+    "note": "Probabilistic latent variables for sampling."
+  },
+  {
+    "id": "e26",
+    "source": "mlp",
+    "target": "gan",
+    "kind": "direct",
+    "note": "Adversarial generation for perceptual realism."
+  },
+  {
+    "id": "e27",
+    "source": "transformer",
+    "target": "vit",
+    "kind": "direct",
+    "note": "Patch tokens turn images into Transformer sequences."
+  },
+  {
+    "id": "e28",
+    "source": "vit",
+    "target": "clip",
+    "kind": "direct",
+    "note": "Vision encoder for image–text alignment."
+  },
+  {
+    "id": "e29",
+    "source": "resnet",
+    "target": "transformer",
+    "kind": "borrowed",
+    "note": "Residual connections borrowed into Transformer blocks."
+  },
+  {
+    "id": "e30",
+    "source": "resnet",
+    "target": "unet",
+    "kind": "borrowed",
+    "note": "Residual variants influence U-Net-style encoders."
+  },
+  {
+    "id": "e31",
+    "source": "unet",
+    "target": "ddpm",
+    "kind": "borrowed",
+    "note": "U-Net used as the denoiser backbone in diffusion."
+  },
+  {
+    "id": "e32",
+    "source": "bahdanau",
+    "target": "gat",
+    "kind": "borrowed",
+    "note": "Attention principle borrowed into graph neighbor weighting."
+  },
+  {
+    "id": "e33",
+    "source": "transformer",
+    "target": "clip",
+    "kind": "borrowed",
+    "note": "Transformer text encoder for contrastive multimodal learning."
+  }
+]
